@@ -1,0 +1,61 @@
+Personal Devotions should show profile picture by default, or a customized image
+Upload profile picture
+Edit profile and Change Password
+Fllutterwave donation
+Collapse menu div on mobile
+Posts with more than 1 picture should let the user know how many they are and include a thumbnail of the first 3 and a fourth thumbnail like 2+
+
+
+# ng build --configuration=production
+
+#Tables updated, user_profiles
+    1. renamed gender
+    2. added address, country_of_residence and country_of_origin
+
+Table Bible_commentary, Social_Interaction
+    1. Renamed user_id to profile_id
+    2. Renamed index idx_user to idx_profile
+
+
+Table Books, export and replace
+
+Table Chapters
+    1. rename chapter to chapter_number
+    2. rename verses to number_of_verses
+
+    #5e17eb Logo background color
+
+    Identify and kill a process
+    netstat -ano | findstr :8080
+    taskkill /PID 12345 /F
+
+   
+2026-03-17T08:22:24.963+01:00 DEBUG 17080 --- [devotionsocial] [nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Secured POST /api/videos
+2026-03-17T08:22:24.990+01:00  WARN 17080 --- [devotionsocial] [nio-8080-exec-3] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.multipart.MaxUploadSizeExceededException: Maximum upload size exceeded]
+
+SightEngine : Max video size 50mb
+OpenAI API: max file size  25mb
+
+Database changes
+Create Tables
+In video add 3 fields
+
+Log directory: /var/log/devotionsocial
+app.log, error.log, app.log.save
+
+ng serve --host 0.0.0.0 --proxy-config proxy.conf.json
+
+##################################################################
+Steps to May 29 updates
+1. Rename to Messa del giorno in italiano
+
+ssh root@ip
+
+git add .
+git commit -m "Prepare Angular app for deployment"
+git push origin main
+If this is a new repository, create it first and add the remote:
+
+git remote add origin https://github.com/YOUR-USER/YOUR-REPO.git
+git push -u origin main
+

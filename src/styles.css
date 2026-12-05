@@ -1,0 +1,400 @@
+/* ============================================
+   DevotionSocial Global Styles
+   Mirrors the PHP project's devotional_vid.css
+   ============================================ */
+
+:root {
+  --primary-color: #1565c0;
+  --primary-light: #42a5f5;
+  --accent-color: #ff6f00;
+  --success-color: #2e7d32;
+  --danger-color: #c62828;
+  --bg-light: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --border-color: #e0e0e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   Devotion Card Styles (from devotional_vid.css)
+   ============================================ */
+.devotion-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.devotion-card,
+.video-card {
+  border: none;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  background: var(--card-bg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease;
+}
+
+.devotion-card:hover,
+.video-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.devotion-card .card-body,
+.video-card .card-body {
+  padding: 16px;
+}
+
+/* Author meta row */
+.poster-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.poster-row img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.author-date {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Post content */
+.devot-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.read-toggle {
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--primary-color);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* Post image */
+.post-image {
+  width: 100%;
+  max-height: 90vh;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.slide-counter {
+  position: absolute; top: 10px; right: 10px; z-index: 3;
+  background: rgba(0,0,0,0.6); color: #fff; padding: 2px 10px;
+  border-radius: 12px; font-size: 0.8rem; font-weight: 600;
+}
+/* Stats row */
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.stats-row span,
+.stats-row a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stats-row a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.stats-row a:hover {
+  color: var(--primary-color);
+}
+
+/* Action buttons */
+.actions-row {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  border-top: 1px solid var(--border-color);
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+.devotion-action-btn {
+  font-size: 0.85rem;
+  border-radius: 20px;
+  padding: 4px 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.devotion-action-btn.liked {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* ============================================
+   Video Player Styles
+   ============================================ */
+.video-container {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 16/9;
+}
+
+.video-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.play-overlay .video-thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-btn {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  position: relative;
+  z-index: 3;
+}
+
+.play-btn::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 16px;
+  border-style: solid;
+  border-width: 14px 0 14px 22px;
+  border-color: transparent transparent transparent var(--primary-color);
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 4;
+}
+
+.loading-overlay.active {
+  display: flex;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Share Modal Styles
+   ============================================ */
+.share-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1060;
+}
+
+.share-modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.share-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.share-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-size: 0.75rem;
+}
+
+.share-btn:hover {
+  background: var(--bg-light);
+}
+
+.share-btn i {
+  font-size: 1.4rem;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 768px) {
+  .devotion-wrapper {
+    padding: 0 8px;
+  }
+
+  .devotion-card .card-body,
+  .video-card .card-body {
+    padding: 12px;
+  }
+
+  .actions-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ============================================
+   Badge for post types
+   ============================================ */
+.badge-devotional {
+  background-color: var(--primary-color);
+}
+
+.badge-video {
+  background-color: var(--danger-color);
+}
+
+/* ============================================
+   Comments in modal
+   ============================================ */
+.comment-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+}
+
+.comment-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.comment-body {
+  flex: 1;
+}
+
+.comment-author {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.comment-text {
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.comment-time {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Scripture reference styling */
+.scripture-ref {
+  color: var(--success-color);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.devotion-date {
+  color: var(--primary-color);
+  font-size: 0.9rem;
+}
+
+/* Filter tabs */
+.feed-chosen {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
